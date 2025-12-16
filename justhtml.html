@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JustHTML Playground</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .subtitle {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .loading-banner {
+            background: #fff3cd;
+            color: #856404;
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid #ffeaa7;
+        }
+
+        .loading-banner.loaded {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .loading-banner.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .main-content {
+            padding: 1.5rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 2px solid #e0e0e0;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            background: none;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            color: #667eea;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .input-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            resize: vertical;
+            min-height: 200px;
+        }
+
+        textarea:focus,
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 1rem;
+            background: white;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #5a6268;
+        }
+
+        .output-section {
+            margin-top: 1.5rem;
+        }
+
+        .output-box {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 1rem;
+            min-height: 200px;
+            max-height: 500px;
+            overflow: auto;
+        }
+
+        pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+
+        .error {
+            color: #dc3545;
+            background: #f8d7da;
+            padding: 1rem;
+            border-radius: 4px;
+            border: 1px solid #f5c6cb;
+        }
+
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 1rem;
+            border-radius: 4px;
+            border: 1px solid #bee5eb;
+            margin-bottom: 1rem;
+        }
+
+        .example-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .example-link {
+            font-size: 0.85rem;
+            color: #667eea;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .example-link:hover {
+            color: #764ba2;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 0;
+            }
+
+            .container {
+                border-radius: 0;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .tabs {
+                font-size: 0.9rem;
+            }
+
+            .tab {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.9rem;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>JustHTML Playground</h1>
+            <div class="subtitle">Pure Python HTML5 parser running in your browser</div>
+        </header>
+
+        <div class="loading-banner" id="loadingBanner">
+            Loading Pyodide and JustHTML library...
+        </div>
+
+        <div class="main-content" id="mainContent" style="display: none;">
+            <div class="tabs">
+                <button class="tab active" data-tab="paste">Paste HTML</button>
+                <button class="tab" data-tab="url">Fetch URL</button>
+            </div>
+
+            <!-- Paste HTML Tab -->
+            <div class="tab-content active" data-tab-content="paste">
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="htmlInput">HTML Input:</label>
+                        <textarea id="htmlInput" placeholder="Paste your HTML here..."><!DOCTYPE html>
+<html>
+<head>
+    <title>Example Page</title>
+</head>
+<body>
+    <div id="main" class="container">
+        <h1>Welcome to JustHTML</h1>
+        <p class="intro">This is a <strong>pure Python</strong> HTML5 parser.</p>
+        <ul>
+            <li>Parse HTML correctly</li>
+            <li>Query with CSS selectors</li>
+            <li>Pretty print output</li>
+        </ul>
+    </div>
+</body>
+</html></textarea>
+                    </div>
+                    <div class="example-links">
+                        <span style="color: #666; font-size: 0.85rem;">Try:</span>
+                        <span class="example-link" onclick="loadExample('malformed')">Malformed HTML</span>
+                        <span class="example-link" onclick="loadExample('table')">Complex Table</span>
+                        <span class="example-link" onclick="loadExample('nested')">Deeply Nested</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fetch URL Tab -->
+            <div class="tab-content" data-tab-content="url">
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="urlInput">URL to Fetch:</label>
+                        <input type="text" id="urlInput" placeholder="https://example.com">
+                        <div class="info" style="margin-top: 0.5rem; font-size: 0.85rem;">
+                            Note: Only URLs that allow CORS can be fetched. Try: https://example.com
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="fetchUrl()">Fetch HTML</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operation Selection -->
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="operation">Operation:</label>
+                    <select id="operation" onchange="updateOperationUI()">
+                        <option value="prettyprint">Pretty Print HTML</option>
+                        <option value="query">CSS Selector Query</option>
+                        <option value="tree">Show Tree Structure</option>
+                        <option value="extract">Extract Text Content</option>
+                    </select>
+                </div>
+
+                <div class="input-group" id="selectorGroup" style="display: none;">
+                    <label for="selector">CSS Selector:</label>
+                    <input type="text" id="selector" placeholder="e.g., div.container, #main, p.intro">
+                    <div class="example-links" style="margin-top: 0.25rem;">
+                        <span style="color: #666; font-size: 0.85rem;">Examples:</span>
+                        <span class="example-link" onclick="setSelector('p.intro')">p.intro</span>
+                        <span class="example-link" onclick="setSelector('#main')">id selector</span>
+                        <span class="example-link" onclick="setSelector('div > p')">child selector</span>
+                        <span class="example-link" onclick="setSelector('li')">all li</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-primary" onclick="runOperation()">Run</button>
+                <button class="btn-secondary" onclick="clearOutput()">Clear Output</button>
+            </div>
+
+            <div class="output-section">
+                <label>Output:</label>
+                <div class="output-box" id="output"></div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        let pyodide = null;
+        let justhtmlReady = false;
+
+        async function loadPyodide() {
+            try {
+                const loadingBanner = document.getElementById('loadingBanner');
+
+                // Load Pyodide
+                loadingBanner.textContent = 'Loading Pyodide...';
+                pyodide = await loadPyodide();
+
+                // Load micropip
+                loadingBanner.textContent = 'Loading micropip...';
+                await pyodide.loadPackage('micropip');
+
+                // Install justhtml
+                loadingBanner.textContent = 'Installing justhtml from PyPI...';
+                const micropip = pyodide.pyimport('micropip');
+                await micropip.install('justhtml');
+
+                // Test import
+                loadingBanner.textContent = 'Initializing...';
+                await pyodide.runPythonAsync('from justhtml import JustHTML');
+
+                justhtmlReady = true;
+                loadingBanner.textContent = 'JustHTML ready to use!';
+                loadingBanner.className = 'loading-banner loaded';
+
+                document.getElementById('mainContent').style.display = 'block';
+
+            } catch (error) {
+                const loadingBanner = document.getElementById('loadingBanner');
+                loadingBanner.className = 'loading-banner error';
+                loadingBanner.textContent = 'Error loading JustHTML: ' + error.message;
+                console.error('Error loading Pyodide:', error);
+            }
+        }
+
+        // Load Pyodide from CDN
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+        script.onload = loadPyodide;
+        document.head.appendChild(script);
+
+        // Make pyodide available globally
+        window.pyodide = null;
+        window.loadPyodide().then(p => {
+            window.pyodide = p;
+        });
+    </script>
+
+    <script>
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabName = tab.dataset.tab;
+
+                // Update tabs
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                // Update content
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.querySelector(`[data-tab-content="${tabName}"]`).classList.add('active');
+            });
+        });
+
+        function updateOperationUI() {
+            const operation = document.getElementById('operation').value;
+            const selectorGroup = document.getElementById('selectorGroup');
+
+            if (operation === 'query' || operation === 'extract') {
+                selectorGroup.style.display = 'block';
+            } else {
+                selectorGroup.style.display = 'none';
+            }
+        }
+
+        function setSelector(selector) {
+            document.getElementById('selector').value = selector;
+        }
+
+        async function fetchUrl() {
+            const url = document.getElementById('urlInput').value.trim();
+            if (!url) {
+                showOutput('Please enter a URL', true);
+                return;
+            }
+
+            try {
+                showOutput('Fetching URL...');
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                const html = await response.text();
+                document.getElementById('htmlInput').value = html;
+
+                // Switch to paste tab
+                document.querySelector('[data-tab="paste"]').click();
+                showOutput(`Fetched ${html.length} characters from ${url}`);
+            } catch (error) {
+                showOutput(`Error fetching URL: ${error.message}`, true);
+            }
+        }
+
+        async function runOperation() {
+            if (!window.pyodide) {
+                showOutput('Pyodide is still loading, please wait...', true);
+                return;
+            }
+
+            const htmlInput = document.getElementById('htmlInput').value;
+            const operation = document.getElementById('operation').value;
+            const selector = document.getElementById('selector').value;
+
+            if (!htmlInput.trim()) {
+                showOutput('Please provide HTML input', true);
+                return;
+            }
+
+            try {
+                showOutput('Processing...');
+
+                let code = '';
+
+                if (operation === 'prettyprint') {
+                    code = `
+from justhtml import JustHTML
+doc = JustHTML(${JSON.stringify(htmlInput)})
+result = doc.root.to_html()
+result
+`;
+                } else if (operation === 'query') {
+                    if (!selector.trim()) {
+                        showOutput('Please enter a CSS selector', true);
+                        return;
+                    }
+                    code = `
+from justhtml import JustHTML
+doc = JustHTML(${JSON.stringify(htmlInput)})
+nodes = doc.query(${JSON.stringify(selector)})
+if nodes:
+    result = []
+    for i, node in enumerate(nodes):
+        result.append(f"Match {i+1}:\\n{node.to_html()}\\n")
+    "\\n".join(result)
+else:
+    "No matches found for selector: ${selector}"
+`;
+                } else if (operation === 'tree') {
+                    code = `
+from justhtml import JustHTML
+
+def print_tree(node, indent=0):
+    lines = []
+    prefix = "  " * indent
+
+    if hasattr(node, 'name'):
+        attrs_str = ""
+        if hasattr(node, 'attrs') and node.attrs:
+            attrs_str = " " + " ".join(f'{k}="{v}"' for k, v in node.attrs.items())
+        lines.append(f"{prefix}<{node.name}{attrs_str}>")
+
+        if hasattr(node, 'children'):
+            for child in node.children:
+                if hasattr(child, 'name'):
+                    lines.extend(print_tree(child, indent + 1))
+                elif hasattr(child, 'data'):
+                    # Text node
+                    text = child.data.strip()
+                    if text:
+                        lines.append(f"{prefix}  [text: {text[:50]}{'...' if len(text) > 50 else ''}]")
+
+    return lines
+
+doc = JustHTML(${JSON.stringify(htmlInput)})
+tree_lines = print_tree(doc.root)
+"\\n".join(tree_lines)
+`;
+                } else if (operation === 'extract') {
+                    if (!selector.trim()) {
+                        showOutput('Please enter a CSS selector', true);
+                        return;
+                    }
+                    code = `
+from justhtml import JustHTML
+
+def extract_text(node):
+    text_parts = []
+    if hasattr(node, 'children'):
+        for child in node.children:
+            if hasattr(child, 'data'):
+                text_parts.append(child.data)
+            elif hasattr(child, 'children'):
+                text_parts.append(extract_text(child))
+    return ''.join(text_parts)
+
+doc = JustHTML(${JSON.stringify(htmlInput)})
+nodes = doc.query(${JSON.stringify(selector)})
+if nodes:
+    result = []
+    for i, node in enumerate(nodes):
+        text = extract_text(node)
+        result.append(f"Match {i+1}:\\n{text.strip()}\\n")
+    "\\n".join(result)
+else:
+    "No matches found for selector: ${selector}"
+`;
+                }
+
+                const result = await window.pyodide.runPythonAsync(code);
+                showOutput(result || '(empty result)');
+
+            } catch (error) {
+                showOutput(`Error: ${error.message}`, true);
+                console.error('Python error:', error);
+            }
+        }
+
+        function showOutput(text, isError = false) {
+            const output = document.getElementById('output');
+            if (isError) {
+                output.innerHTML = `<div class="error">${escapeHtml(text)}</div>`;
+            } else {
+                output.innerHTML = `<pre>${escapeHtml(text)}</pre>`;
+            }
+        }
+
+        function clearOutput() {
+            document.getElementById('output').innerHTML = '';
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function loadExample(type) {
+            const examples = {
+                malformed: `<!DOCTYPE html>
+<html>
+<head>
+    <title>Malformed Example
+<body>
+    <div class="content">
+        <p>Unclosed paragraph
+        <p>Another paragraph with <strong>unclosed bold
+        <ul>
+            <li>Item 1
+            <li>Item 2
+    </div>`,
+                table: `<!DOCTYPE html>
+<html>
+<head>
+    <title>Table Example</title>
+</head>
+<body>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Parser</th>
+                <th>HTML5 Compliant</th>
+                <th>Speed</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>JustHTML</td>
+                <td>✅ Yes</td>
+                <td>Fast</td>
+            </tr>
+            <tr>
+                <td>BeautifulSoup</td>
+                <td>❌ No</td>
+                <td>Slow</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>`,
+                nested: `<!DOCTYPE html>
+<html>
+<body>
+    <div id="level1">
+        <div id="level2">
+            <div id="level3">
+                <div id="level4">
+                    <div id="level5">
+                        <p>Deeply nested content</p>
+                        <ul>
+                            <li>Item <strong>1</strong></li>
+                            <li>Item <strong>2</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>`
+            };
+
+            document.getElementById('htmlInput').value = examples[type] || '';
+        }
+
+        // Initialize UI
+        updateOperationUI();
+    </script>
+</body>
+</html>
